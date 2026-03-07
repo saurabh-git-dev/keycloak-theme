@@ -1,6 +1,7 @@
 # This file is managed by Keycloakify, do not edit it manually.
 
 # === Owned files start ===
+# login/pages/login-passkeys-conditional-authenticate/Page.tsx
 # === Owned files end =====
 
 # === @keycloakify/login-ui-storybook v250004.2.0 ===
@@ -154,7 +155,6 @@
 /login/pages/login-page-expired/Page.tsx
 /login/pages/login-passkeys-conditional-authenticate/index.ts
 /login/pages/login-passkeys-conditional-authenticate/Page.stories.tsx
-/login/pages/login-passkeys-conditional-authenticate/Page.tsx
 /login/pages/login-passkeys-conditional-authenticate/useScript.tsx
 /login/pages/login-password/index.ts
 /login/pages/login-password/Page.stories.tsx
