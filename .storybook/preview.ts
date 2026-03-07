@@ -27,6 +27,7 @@ const preview: Preview = {
                     'login/login-idp-link-email.ftl',
                     'login/login-oauth-grant.ftl',
                     'login/login-otp.ftl',
+                    'login/email-code-form.ftl',
                     'login/login-page-expired.ftl',
                     'login/login-password.ftl',
                     'login/login-reset-otp.ftl',

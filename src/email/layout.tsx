@@ -1,5 +1,5 @@
 import React from 'react';
-import { Body, Container, Head, Html, Preview, Section } from 'jsx-email';
+import { Body, Container, Head, Html, Img, Preview, Section } from 'jsx-email';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 void React;
@@ -21,6 +21,8 @@ const box = {
     padding: '0 48px',
 };
 
+const baseUrl = import.meta.isJsxEmailPreview ? '/assets' : '${url.resourcesUrl}';
+
 export const EmailLayout = ({
     locale,
     children,
@@ -31,6 +33,9 @@ export const EmailLayout = ({
             <Head />
             <Preview>{preview}</Preview>
             <Body style={main}>
+                <Container style={container}>
+                    <Img src={`${baseUrl}/logo.png`} alt="Social Rivals Logo" width="75" height="75" />
+                </Container>
                 <Container style={container}>
                     <Section style={box}>{children}</Section>
                 </Container>

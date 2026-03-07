@@ -27,7 +27,7 @@
             "@/*": ["./src/*"]
         }
     },
-    "include": ["src"],
+    "include": ["src", "email-code-verification.tsx"],
     "exclude": [
         "src/**/*.stories.ts",
         "src/**/*.stories.tsx",

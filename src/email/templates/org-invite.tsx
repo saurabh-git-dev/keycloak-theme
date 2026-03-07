@@ -39,7 +39,7 @@ export const Template = ({ locale }: TemplateProps) => (
                 below to join.{' '}
             </p>
             <p>
-                <a href={exp('link')}>Link to join the organization</a>
+                <a href={exp('link')}>Join the organization</a>
             </p>
             <p>This link will expire within {exp('linkExpirationFormatter(linkExpiration)')}.</p>
             <p>If you don&apos;t want to join the organization, just ignore this message.</p>

@@ -1,6 +1,9 @@
 # This file is managed by Keycloakify, do not edit it manually.
 
 # === Owned files start ===
+# login/i18n.ts
+# login/KcContext.ts
+# login/pages/PageIndex.tsx
 # login/pages/login-passkeys-conditional-authenticate/Page.tsx
 # === Owned files end =====
 
@@ -49,9 +52,7 @@
 /components/langauges.tsx
 /components/theme-provider.tsx
 /components/theme-toggle.tsx
-/login/i18n.ts
 /login/index.css
-/login/KcContext.ts
 /login/KcPage.tsx
 /login/styleLevelCustomization.tsx
 /components/lib/utils.ts
@@ -74,7 +75,6 @@
 /login/components/PasswordVisibilityButton.tsx
 /login/mocks/getKcContextMock.ts
 /login/mocks/KcPageStory.tsx
-/login/pages/PageIndex.tsx
 /login/shared/getColorScheme.ts
 /login/shared/redirectUrlOrigin.ts
 /login/assets/img/auth-logo.svg

@@ -23,5 +23,9 @@ export const getMessages: GetMessages = (_props) => {
         'linkExpirationFormatter.timePeriodUnit.minutes': '{0,choice,0#minutes|1#minute|1<minutes}',
         'linkExpirationFormatter.timePeriodUnit.hours': '{0,choice,0#hours|1#hour|1<hours}',
         'linkExpirationFormatter.timePeriodUnit.days': '{0,choice,0#days|1#day|1<days}',
+        'otpExpirationFormatter.timePeriodUnit.seconds': '{0,choice,0#seconds|1#second|1<seconds}',
+        'otpExpirationFormatter.timePeriodUnit.minutes': '{0,choice,0#minutes|1#minute|1<minutes}',
+        'otpExpirationFormatter.timePeriodUnit.hours': '{0,choice,0#hours|1#hour|1<hours}',
+        'otpExpirationFormatter.timePeriodUnit.days': '{0,choice,0#days|1#day|1<days}',
     };
 };
