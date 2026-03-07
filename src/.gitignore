@@ -4,6 +4,7 @@
 # login/i18n.ts
 # login/KcContext.ts
 # login/pages/PageIndex.tsx
+# login/components/Template/Template.tsx
 # login/pages/login-passkeys-conditional-authenticate/Page.tsx
 # === Owned files end =====
 
@@ -80,7 +81,6 @@
 /login/assets/img/auth-logo.svg
 /login/assets/img/shape.svg
 /login/components/Template/index.ts
-/login/components/Template/Template.tsx
 /login/components/Template/useAuthChecker.ts
 /login/components/Template/useInitializeTemplate.ts
 /login/components/UserProfileFormFields/AddRemoveButtonsMultiValuedAttribute.tsx
