@@ -29,7 +29,7 @@ jobs:
                   version: '9'
 
             - name: Setup Maven
-              uses: s4u/maven-settings-action@v1.19.0
+              uses: s4u/setup-maven-action@v1.19.0
               with:
                   maven-version: '3.9.0'
 
