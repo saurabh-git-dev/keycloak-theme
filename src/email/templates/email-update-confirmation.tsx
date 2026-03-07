@@ -16,7 +16,7 @@ const paragraph = {
 
 export const previewProps: TemplateProps = {
     locale: 'en',
-    themeName: 'keycloak-theme',
+    themeName: 'socialrivals-theme',
 };
 
 export const templateName = 'Email Update Confirmation';

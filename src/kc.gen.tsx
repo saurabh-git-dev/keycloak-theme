@@ -9,9 +9,9 @@
 
 import { lazy, Suspense, type ReactNode } from 'react';
 
-export type ThemeName = 'keycloak-theme';
+export type ThemeName = 'socialrivals-theme';
 
-export const themeNames: ThemeName[] = ['keycloak-theme'];
+export const themeNames: ThemeName[] = ['socialrivals-theme'];
 
 export type KcEnvName = never;
 
