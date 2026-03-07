@@ -37,12 +37,12 @@ jobs:
             - name: Append version to the JAR file names
               run: |
                   for file in dist_keycloak/*.jar; do
-                      mv "$file" "${file%.jar}-v${{ inputs.version }}.jar"
+                      mv "$file" "${file%.jar}-${{ inputs.version }}.jar"
                   done
 
             - name: Create GitHub release
               uses: softprops/action-gh-release@v2
               with:
-                  tag_name: v${{ inputs.version }}
-                  name: v${{ inputs.version }}
+                  tag_name: ${{ inputs.version }}
+                  name: ${{ inputs.version }}
                   files: dist_keycloak/*.jar
