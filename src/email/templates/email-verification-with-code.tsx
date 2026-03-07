@@ -31,7 +31,7 @@ export const Template = ({ locale }: TemplateProps) => (
             <p>
                 <strong>{"${code}"}</strong>
             </p>
-            <p>Otp will expire within {"${linkExpirationFormatter(ttl)}"}.</p>
+            <p>Otp is valid for {"${ttl}"} minutes.</p>
             <p>If you didn&apos;t request this, just ignore this message.</p>
         </Text>
     </EmailLayout>
