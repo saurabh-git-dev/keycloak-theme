@@ -1,0 +1,48 @@
+name: Release keycloak-theme
+
+on:
+    workflow_dispatch:
+        inputs:
+            version:
+                description: 'Release version (e.g., 1.2.3)'
+                required: true
+                type: string
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20'
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: '9'
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Build keycloak theme
+              run: pnpm run build-keycloak-theme
+            
+            - name: Append version to the JAR file names
+              run: |
+                  for file in dist_keycloak/*.jar; do
+                      mv "$file" "${file%.jar}-v${{ inputs.version }}.jar"
+                  done
+
+            - name: Create GitHub release
+              uses: softprops/action-gh-release@v2
+              with:
+                  tag_name: v${{ inputs.version }}
+                  name: v${{ inputs.version }}
+                  files: dist_keycloak/*.jar
