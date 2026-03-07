@@ -24,14 +24,14 @@ export type KcContextExtension = {
 };
 
 export type KcContextExtensionPerPage = {
-    'email-code-form.ftl'?: {
+    'email-verification-with-code-form.ftl'?: {
         maxAttemptsReached?: boolean;
     };
 };
 
 // Used by Keycloakify to generate extra FTL pages during build.
 export const extraPageIds = {
-    'email-code-form.ftl': true,
+    'email-verification-with-code-form.ftl': true,
 } as const;
 
 export type KcContext = ExtendKcContext<KcContextExtension, KcContextExtensionPerPage>;

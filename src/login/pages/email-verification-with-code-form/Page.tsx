@@ -1,5 +1,5 @@
 /**
- * NOTE: Custom page for keycloak-2fa-email-authenticator (email-code-form.ftl).
+ * NOTE: Custom page for keycloak-2fa-email-authenticator (email-verification-with-code-form.ftl).
  */
 
 /* eslint-disable */
@@ -17,7 +17,7 @@ import { Template } from '../../components/Template';
 export function Page() {
     const { kcContext } = useKcContext();
 
-    assert(kcContext.pageId === 'email-code-form.ftl');
+    assert(kcContext.pageId === 'email-verification-with-code-form.ftl');
 
     const { msg, msgStr } = useI18n();
 

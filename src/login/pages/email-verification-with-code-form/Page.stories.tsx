@@ -1,17 +1,17 @@
 /**
  * WARNING: Before modifying this file, run the following command:
  *
- * $ npx keycloakify own --path "login/pages/email-code-form/Page.stories.tsx"
+ * $ npx keycloakify own --path "login/pages/email-verification-with-code-form/Page.stories.tsx"
  */
 
 /* eslint-disable */
 
 import { createKcPageStory, type Meta, type StoryObj } from '../../mocks/KcPageStory';
 
-const { KcPageStory } = createKcPageStory({ pageId: 'email-code-form.ftl' });
+const { KcPageStory } = createKcPageStory({ pageId: 'email-verification-with-code-form.ftl' });
 
 const meta = {
-    title: 'login/email-code-form.ftl',
+    title: 'login/email-verification-with-code-form.ftl',
     component: KcPageStory,
 } satisfies Meta<typeof KcPageStory>;
 
