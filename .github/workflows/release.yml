@@ -34,7 +34,7 @@ jobs:
                   maven-version: '3.9.0'
 
             - name: Install dependencies
-              run: pnpm install --frozen-lockfile --ignore-scripts
+              run: pnpm install --frozen-lockfile
 
             - name: Build keycloak theme
               run: pnpm run build-keycloak-theme
