@@ -96,19 +96,15 @@ export function Template(props: {
                     {kcContext.darkMode !== false && <ModeToggle />}
                 </div>
 
-                {/* Mobile header with logo */}
-                <div className="relative pt-8 px-6">
-                    {/* Logo and welcome message */}
-                    <div className="flex flex-col items-center justify-center gap-3 mt-4">
-                        <div className="mb-4 flex flex-col justify-center items-center gap-3">
-                            <img src={companylogo} alt="Logo" width={75} height={75} />
-                            <span className="text-xl">{APP_NAME}</span>
-                        </div>
-                    </div>
-                </div>
-
                 <div className="flex flex-1 items-start lg:items-center justify-center lg:mt-0 ">
                     <div className="w-full max-w-xl ">
+                        {/* Logo and welcome message */}
+                        <div className="flex flex-col items-center justify-center gap-3 my-4">
+                            <div className="mb-4 flex flex-col justify-center items-center gap-3">
+                                <img src={companylogo} alt="Logo" width={75} height={75} />
+                                <span className="text-xl">{APP_NAME}</span>
+                            </div>
+                        </div>
                         <Card className=" shadow-none bg-transparent lg:bg-card border-0 lg:rounded-lg lg:border lg:shadow-sm rounded-t-2xl">
                             <CardHeader className="text-center">
                                 <CardTitle>
