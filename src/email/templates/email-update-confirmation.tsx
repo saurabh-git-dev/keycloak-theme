@@ -24,7 +24,11 @@ export const templateName = 'Email Update Confirmation';
 const { exp } = createVariablesHelper('email-update-confirmation.ftl');
 
 export const Template = ({ locale }: TemplateProps) => (
-    <EmailLayout preview={`Here is a preview`} locale={locale}>
+    <EmailLayout
+        preview={`To update your ${exp('realmName')} account with email address ${exp('newEmail')}, click the link below`}
+        locale={locale}
+        resourcesPath={exp('url.resourcesPath')}
+    >
         <Text style={paragraph}>
             <p>
                 To update your {exp('realmName')} account with email address {exp('newEmail')},

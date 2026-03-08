@@ -8,7 +8,7 @@ import { EmailLayout } from '../layout';
 
 void React;
 
-interface TemplateProps extends Omit<GetTemplateProps, 'plainText'> {}
+interface TemplateProps extends Omit<GetTemplateProps, 'plainText'> { }
 
 const paragraph = {
     color: '#777',
@@ -16,6 +16,15 @@ const paragraph = {
     lineHeight: '24px',
     textAlign: 'left' as const,
 };
+
+const button = {
+    display: 'inline-block',
+    backgroundColor: '#1D4ED8',
+    color: '#FFFFFF',
+    padding: '10px 20px',
+    borderRadius: '4px',
+    textDecoration: 'none',
+}
 
 // Helper component to create a Freemarker expression for the list
 const FmList = (props: { value: string; itemAs: string; children: ReactNode }) => (
@@ -31,9 +40,13 @@ const FmList = (props: { value: string; itemAs: string; children: ReactNode }) =
 const { exp } = createVariablesHelper('executeActions.ftl');
 
 export const Template = ({ locale }: TemplateProps) => (
-    <EmailLayout preview={`Here is a preview`} locale={locale}>
+    <EmailLayout
+        preview={`You are requested to complete the required action(s) to update your account`}
+        locale={locale}
+        resourcesPath={exp('url.resourcesPath')}
+    >
         <Text style={paragraph}>
-            Your administrator has just requested that you update your {exp('realmName')} account by
+            You are requested to update your {exp('realmName')} account by
             performing the following action(s):
             <Fm.If condition="requiredActions??">
                 <ul>
@@ -63,7 +76,9 @@ export const Template = ({ locale }: TemplateProps) => (
             </Fm.If>
             <p>
                 Click on the link below to start this process.
-                <a href={exp('link')}>Link to account update</a>
+            </p>
+            <p style={{ textAlign: 'center' }}>
+                <a href={exp('link')} style={button}>Update your account</a>
             </p>
             <p>This link will expire within {exp('linkExpirationFormatter(linkExpiration)')}.</p>
             <p>

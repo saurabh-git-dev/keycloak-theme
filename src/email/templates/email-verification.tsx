@@ -15,6 +15,15 @@ const paragraph = {
     textAlign: 'left' as const,
 };
 
+const button = {
+    display: 'inline-block',
+    backgroundColor: '#1D4ED8',
+    color: '#FFFFFF',
+    padding: '10px 20px',
+    borderRadius: '4px',
+    textDecoration: 'none',
+}
+
 export const previewProps: TemplateProps = {
     locale: 'en',
     themeName: 'socialrivals-theme',
@@ -25,7 +34,11 @@ export const templateName = 'Email Verification';
 const { exp } = createVariablesHelper('email-verification.ftl');
 
 export const Template = ({ locale }: TemplateProps) => (
-    <EmailLayout preview={`Here is a preview`} locale={locale}>
+    <EmailLayout
+        preview={`Your email verification link is ${"${link}"} to verify your email address`}
+        locale={locale}
+        resourcesPath={exp('url.resourcesPath')}
+    >
         <Text style={paragraph}>
             <p>
                 Hi {exp('user.firstName')},
@@ -33,8 +46,8 @@ export const Template = ({ locale }: TemplateProps) => (
             <p>
                 You are receiving this email because a request to verify your email address for your {exp('realmName')} account was received. You can verify your email address by clicking the link below:
             </p>
-            <p>
-                <a href={exp('link')}>Verify email address</a>
+            <p style={{ textAlign: 'center' }}>
+                <a href={exp('link')} style={button}>Verify email address</a>
             </p>
             <p>This link will expire within {exp('linkExpirationFormatter(linkExpiration)')}.</p>
             <p>If you didn&apos;t create this account, just ignore this message.</p>

@@ -14,6 +14,15 @@ const paragraph = {
     textAlign: 'left' as const,
 };
 
+const button = {
+    display: 'inline-block',
+    backgroundColor: '#1D4ED8',
+    color: '#FFFFFF',
+    padding: '10px 20px',
+    borderRadius: '4px',
+    textDecoration: 'none',
+}
+
 export const previewProps: TemplateProps = {
     locale: 'en',
     themeName: 'socialrivals-theme',
@@ -22,14 +31,18 @@ export const previewProps: TemplateProps = {
 export const templateName = 'Email Code Verification';
 
 export const Template = ({ locale }: TemplateProps) => (
-    <EmailLayout preview={`Your otp code to verify your email address is ${"${code}"}`} locale={locale}>
+    <EmailLayout
+        preview={`Your otp code is ${"${code}"} to verify your email address`}
+        locale={locale}
+        resourcesPath={"${url.resourcesPath}"}
+    >
         <Text style={paragraph}>
             <p>Hi {"${user.firstName}"},</p>
             <p>
                 Your otp code to verify your email address is <strong>{"${code}"}</strong>.
             </p>
-            <p>
-                <strong>{"${code}"}</strong>
+            <p style={{ textAlign: 'center' }}>
+                <strong style={button}>{"${code}"}</strong>
             </p>
             <p>Otp is valid for {"${ttl}"} minutes.</p>
             <p>If you didn&apos;t request this, just ignore this message.</p>

@@ -102,7 +102,7 @@ export function Template(props: {
                         <div className="flex flex-col items-center justify-center gap-3 my-4">
                             <div className="mb-4 flex flex-col justify-center items-center gap-3">
                                 <img src={companylogo} alt="Logo" width={75} height={75} />
-                                <span className="text-xl">{APP_NAME}</span>
+                                <span className="text-xl font-bold">{APP_NAME}</span>
                             </div>
                         </div>
                         <Card className=" shadow-none bg-transparent lg:bg-card border-0 lg:rounded-lg lg:border lg:shadow-sm rounded-t-2xl">

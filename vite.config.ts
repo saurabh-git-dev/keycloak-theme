@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 import { buildEmailTheme } from 'keycloakify-emails';
+import fs from 'fs/promises';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -27,6 +28,36 @@ export default defineConfig({
                     environmentVariables: buildContext.environmentVariables,
                     esbuild: {}, // optional esbuild options
                 });
+
+                const emailResourcesSrcDirPath = path.join(
+                    buildContext.themeSrcDirPath,
+                    'email',
+                    'resources',
+                );
+
+                try {
+                    await fs.access(emailResourcesSrcDirPath);
+                } catch {
+                    return;
+                }
+
+                await Promise.all(
+                    buildContext.themeNames.map(async (themeName) => {
+                        const emailResourcesDestDirPath = path.join(
+                            buildContext.keycloakifyBuildDirPath,
+                            'resources',
+                            'theme',
+                            themeName,
+                            'email',
+                            'resources',
+                        );
+
+                        await fs.mkdir(emailResourcesDestDirPath, { recursive: true });
+                        await fs.cp(emailResourcesSrcDirPath, emailResourcesDestDirPath, {
+                            recursive: true,
+                        });
+                    }),
+                );
             },
         }),
     ],

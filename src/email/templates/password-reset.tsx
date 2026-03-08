@@ -15,6 +15,15 @@ const paragraph = {
     textAlign: 'left' as const,
 };
 
+const button = {
+    display: 'inline-block',
+    backgroundColor: '#1D4ED8',
+    color: '#FFFFFF',
+    padding: '10px 20px',
+    borderRadius: '4px',
+    textDecoration: 'none',
+}
+
 export const previewProps: TemplateProps = {
     locale: 'en',
     themeName: 'socialrivals-theme',
@@ -25,15 +34,19 @@ export const templateName = 'Password Reset';
 const { exp } = createVariablesHelper('password-reset.ftl');
 
 export const Template = ({ locale }: TemplateProps) => (
-    <EmailLayout preview={`Here is a preview`} locale={locale}>
+    <EmailLayout
+        preview={`We received a request to reset the password for your ${exp('realmName')} account`}
+        locale={locale}
+        resourcesPath={exp('url.resourcesPath')}
+    >
         <Text style={paragraph}>
             <p>Hi {exp("user.firstName")},</p>
             <p>
                 We received a request to reset the password for your {exp('realmName')} account. You can reset your
                 password by clicking the link below:
             </p>
-            <p>
-                <a href={exp('link')}>Reset your password</a>
+            <p style={{ textAlign: 'center' }}>
+                <a href={exp('link')} style={button}>Reset your password</a>
             </p>
             <p>This link will expire within {exp('linkExpirationFormatter(linkExpiration)')}.</p>
             <p>
