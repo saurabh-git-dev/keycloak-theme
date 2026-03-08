@@ -43,7 +43,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={`You are requested to complete the required action(s) to update your account`}
         locale={locale}
-        resourcesPath={exp('url.resourcesPath')}
+            resourcesUrl={exp('url.resourcesUrl')}
     >
         <Text style={paragraph}>
             You are requested to update your {exp('realmName')} account by

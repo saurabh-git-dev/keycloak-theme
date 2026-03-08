@@ -34,7 +34,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={`Your otp code is ${"${code}"} to verify your email address`}
         locale={locale}
-        resourcesPath={"${url.resourcesPath}"}
+            resourcesUrl={"${url.resourcesUrl}"}
     >
         <Text style={paragraph}>
             <p>Hi {"${user.firstName}"},</p>

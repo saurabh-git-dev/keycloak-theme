@@ -37,7 +37,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={`We received a request to reset the password for your ${exp('realmName')} account`}
         locale={locale}
-        resourcesPath={exp('url.resourcesPath')}
+            resourcesUrl={exp('url.resourcesUrl')}
     >
         <Text style={paragraph}>
             <p>Hi {exp("user.firstName")},</p>

@@ -37,7 +37,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={`Your email verification link is ${"${link}"} to verify your email address`}
         locale={locale}
-        resourcesPath={exp('url.resourcesPath')}
+            resourcesUrl={exp('url.resourcesUrl')}
     >
         <Text style={paragraph}>
             <p>

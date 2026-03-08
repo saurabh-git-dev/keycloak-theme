@@ -33,8 +33,8 @@ export const EmailLayout = ({
     locale,
     children,
     preview,
-    resourcesPath,
-}: PropsWithChildren<{ preview: ReactNode; locale: string; resourcesPath: string }>) => {
+    resourcesUrl,
+}: PropsWithChildren<{ preview: ReactNode; locale: string; resourcesUrl: string }>) => {
     return (
         <Html lang={locale}>
             <Head />
@@ -42,7 +42,7 @@ export const EmailLayout = ({
             <Body style={main}>
                 <Container style={container}>
                     <Img
-                        src={`${resourcesPath}/img/logo.png`}
+                        src={`${resourcesUrl}/img/logo.png`}
                         alt="Social Rivals Logo"
                         width="75"
                         height="75"

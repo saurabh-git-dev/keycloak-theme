@@ -28,7 +28,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={'This is a preview of the email test template'}
         locale={locale}
-        resourcesPath={exp('url.resourcesPath')}
+            resourcesUrl={exp('url.resourcesUrl')}
     >
         <Text style={paragraph}>This is a test message from {exp('realmName')}</Text>
     </EmailLayout>

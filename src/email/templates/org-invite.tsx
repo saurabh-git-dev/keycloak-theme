@@ -37,7 +37,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={`You were invited to join the ${exp('organization.name')} organization`}
         locale={locale}
-        resourcesPath={exp('url.resourcesPath')}
+        resourcesUrl={exp('url.resourcesUrl')}
     >
         <Text style={paragraph}>
             <p>

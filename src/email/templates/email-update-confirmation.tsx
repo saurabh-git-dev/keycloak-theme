@@ -27,7 +27,7 @@ export const Template = ({ locale }: TemplateProps) => (
     <EmailLayout
         preview={`To update your ${exp('realmName')} account with email address ${exp('newEmail')}, click the link below`}
         locale={locale}
-        resourcesPath={exp('url.resourcesPath')}
+            resourcesUrl={exp('url.resourcesUrl')}
     >
         <Text style={paragraph}>
             <p>
