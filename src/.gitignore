@@ -5,6 +5,7 @@
 # login/KcContext.ts
 # login/pages/PageIndex.tsx
 # login/components/Template/Template.tsx
+# login/pages/login-config-totp/Page.tsx
 # login/pages/login-passkeys-conditional-authenticate/Page.tsx
 # === Owned files end =====
 
@@ -131,7 +132,6 @@
 /login/pages/login/useProviderLogos.tsx
 /login/pages/login-config-totp/index.ts
 /login/pages/login-config-totp/Page.stories.tsx
-/login/pages/login-config-totp/Page.tsx
 /login/pages/login-idp-link-confirm/index.ts
 /login/pages/login-idp-link-confirm/Page.stories.tsx
 /login/pages/login-idp-link-confirm/Page.tsx

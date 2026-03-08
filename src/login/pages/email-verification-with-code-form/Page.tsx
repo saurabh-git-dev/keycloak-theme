@@ -48,6 +48,9 @@ export function Page() {
                             variant="link"
                             size="sm"
                             disabled={kcContext.maxAttemptsReached || isSubmitting}
+                            onClick={() => {
+                                (document.getElementById('action') as HTMLInputElement).value = 'resend';
+                            }}
                         >
                             {msgStr('resendCode')}
                         </Button>
@@ -72,6 +75,7 @@ export function Page() {
                             />
                         </FieldError>
                     )}
+                    <input type="hidden" id="action" name="action" />
                 </Field>
 
                 <div className="flex gap-3">
@@ -81,6 +85,9 @@ export function Page() {
                         type="submit"
                         variant="outline"
                         disabled={isSubmitting}
+                        onClick={() => {
+                            (document.getElementById('action') as HTMLInputElement).value = 'cancel';
+                        }}
                     >
                         {msgStr('doCancel')}
                     </Button>
