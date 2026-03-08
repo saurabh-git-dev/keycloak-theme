@@ -21,12 +21,11 @@ const box = {
 };
 
 const footerBox = {
-    backgroundColor: '#e9e9e9',
-    fontSize: '14px',
+    fontSize: '12px',
     color: '#777',
     textAlign: 'center' as const,
     margin: '0 auto',
-    padding: '20px 24px',
+    padding: '10px 12px',
 };
 
 export const EmailLayout = ({
@@ -52,8 +51,8 @@ export const EmailLayout = ({
                         <p>
                             &copy; {new Date().getFullYear()} Social Rivals. All rights reserved.
                         </p>
-                        <a href="https://www.socialrivals.com">
-                            www.socialrivals.com
+                        <a href="https://socialrivals.co.uk">
+                            socialrivals.co.uk
                         </a>
                     </Section>
                 </Container>
