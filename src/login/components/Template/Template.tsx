@@ -99,8 +99,8 @@ export function Template(props: {
                 <div className="flex flex-1 items-start lg:items-center justify-center lg:mt-0 ">
                     <div className="w-full max-w-xl ">
                         {/* Logo and welcome message */}
-                        <div className="flex flex-col items-center justify-center gap-3 my-4">
-                            <div className="mb-4 flex flex-col justify-center items-center gap-3">
+                        <div className="flex flex-col items-center justify-center gap-3 mt-10 lg:my-4">
+                            <div className="lg:mb-4 flex flex-col justify-center items-center gap-3">
                                 <img src={companylogo} alt="Logo" width={75} height={75} />
                                 <span className="text-xl font-medium">{APP_NAME}</span>
                             </div>
