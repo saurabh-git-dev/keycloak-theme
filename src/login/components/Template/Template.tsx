@@ -201,7 +201,7 @@ export function Template(props: {
                                                 action={url.loginAction}
                                                 method="post"
                                             >
-                                                <div className={kcClsx('kcFormGroupClass')}>
+                                                <div className={kcClsx('kcFormGroupClass')} style={{ marginTop: '0.5rem' }}>
                                                     <input
                                                         type="hidden"
                                                         name="tryAnotherWay"
@@ -210,6 +210,7 @@ export function Template(props: {
                                                     <a
                                                         href="#"
                                                         id="try-another-way"
+                                                        className='underline underline-offset-2'
                                                         onClick={(event) => {
                                                             document.forms[
                                                                 'kc-select-try-another-way-form' as never
