@@ -1,5 +1,5 @@
 /**
- * NOTE: Custom page export for email-verification-with-code-form.ftl.
+ * NOTE: Custom page export for email-code-form.ftl.
  */
 
 /* eslint-disable */

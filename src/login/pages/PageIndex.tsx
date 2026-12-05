@@ -20,7 +20,7 @@ const Page_login_oauth2_device_verify_user_code = lazy(
 );
 const Page_login_oauth_grant = lazy(() => import('./login-oauth-grant'));
 const Page_login_otp = lazy(() => import('./login-otp'));
-const Page_email_code_form = lazy(() => import('./email-verification-with-code-form'));
+const Page_email_code_form = lazy(() => import('./email-code-form'));
 const Page_login_password = lazy(() => import('./login-password'));
 const Page_login_username = lazy(() => import('./login-username'));
 const Page_webauthn_authenticate = lazy(() => import('./webauthn-authenticate'));
@@ -85,7 +85,7 @@ export function PageIndex() {
                         return <Page_login_oauth_grant />;
                     case 'login-otp.ftl':
                         return <Page_login_otp />;
-                    case 'email-verification-with-code-form.ftl':
+                    case 'email-code-form.ftl':
                         return <Page_email_code_form />;
                     case 'login-username.ftl':
                         return <Page_login_username />;

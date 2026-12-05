@@ -1,5 +1,5 @@
 /**
- * NOTE: Custom page for keycloak-2fa-email-authenticator (email-verification-with-code-form.ftl).
+ * NOTE: Custom page for the email OTP login step (keycloak-email-2fa, email-code-form.ftl).
  */
 
 /* eslint-disable */
@@ -17,11 +17,27 @@ import { Template } from '../../components/Template';
 export function Page() {
     const { kcContext } = useKcContext();
 
-    assert(kcContext.pageId === 'email-verification-with-code-form.ftl');
+    assert(kcContext.pageId === 'email-code-form.ftl');
 
     const { msg, msgStr } = useI18n();
 
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const maxAttemptsReached = kcContext.maxAttemptsReached === true;
+
+    // Resend/Cancel must NOT be submit buttons: pressing Enter in the code field submits the
+    // form with its first submit button, which used to be "Resend code". That silently issued
+    // a new code and discarded the one the user typed. Sign In is the only submit button; these
+    // two submit a hidden field named "resend" / "cancel", which is what the authenticator
+    // checks for.
+    const submitWithAction = (action: 'resend' | 'cancel') => {
+        const form = document.getElementById('kc-otp-login-form') as HTMLFormElement;
+        const actionInput = document.getElementById('kc-otp-action') as HTMLInputElement;
+        actionInput.name = action;
+        actionInput.value = 'true';
+        form.requestSubmit();
+    };
+
     return (
         <Template
             displayMessage={!kcContext.messagesPerField.existsError('emailCode')}
@@ -40,17 +56,20 @@ export function Page() {
                 <Field>
                     <div className="flex items-center justify-between gap-2">
                         <FieldLabel htmlFor="emailCode" className="mb-0">
-                            {msg('emailOtpForm')}
+                            {msg('emailOtpForm', String(kcContext.codeLength ?? 6))}
+                            {kcContext.maskedEmail && (
+                                <>
+                                    {' '}
+                                    <strong>{kcContext.maskedEmail}</strong>
+                                </>
+                            )}
                         </FieldLabel>
                         <Button
-                            name="resend"
-                            type="submit"
+                            type="button"
                             variant="link"
                             size="sm"
-                            disabled={kcContext.maxAttemptsReached || isSubmitting}
-                            onClick={() => {
-                                (document.getElementById('action') as HTMLInputElement).value = 'resend';
-                            }}
+                            disabled={isSubmitting}
+                            onClick={() => submitWithAction('resend')}
                         >
                             {msgStr('resendCode')}
                         </Button>
@@ -59,9 +78,10 @@ export function Page() {
                         id="emailCode"
                         name="emailCode"
                         type="text"
-                        autoComplete="off"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
                         autoFocus
-                        disabled={kcContext.maxAttemptsReached}
+                        disabled={maxAttemptsReached}
                         aria-invalid={kcContext.messagesPerField.existsError('emailCode')}
                     />
                     {kcContext.messagesPerField.existsError('emailCode') && (
@@ -75,19 +95,17 @@ export function Page() {
                             />
                         </FieldError>
                     )}
-                    <input type="hidden" id="action" name="action" />
+                    {/* name is set by submitWithAction; nameless inputs are not submitted. */}
+                    <input type="hidden" id="kc-otp-action" />
                 </Field>
 
                 <div className="flex gap-3">
                     <Button
                         className="flex-1"
-                        name="cancel"
-                        type="submit"
+                        type="button"
                         variant="outline"
                         disabled={isSubmitting}
-                        onClick={() => {
-                            (document.getElementById('action') as HTMLInputElement).value = 'cancel';
-                        }}
+                        onClick={() => submitWithAction('cancel')}
                     >
                         {msgStr('doCancel')}
                     </Button>
@@ -96,7 +114,7 @@ export function Page() {
                         name="login"
                         id="kc-login"
                         type="submit"
-                        disabled={isSubmitting || kcContext.maxAttemptsReached}
+                        disabled={isSubmitting || maxAttemptsReached}
                     >
                         {msgStr('doLogIn')}
                     </Button>

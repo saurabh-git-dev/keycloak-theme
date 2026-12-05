@@ -8,6 +8,9 @@ import type { GetMessages } from 'keycloakify-emails';
 export const getMessages: GetMessages = (_props) => {
     // this default properties are optional, if you omit them, they will be taken from a base theme
     return {
+        // Subject of the email OTP login code (keycloak-email-2fa uses the emailCodeSubject key).
+        emailCodeSubject: 'Verify your email address',
+
         'requiredAction.CONFIGURE_TOTP': 'Configure OTP',
         'requiredAction.TERMS_AND_CONDITIONS': 'Terms and Conditions',
         'requiredAction.UPDATE_PASSWORD': 'Update Password',

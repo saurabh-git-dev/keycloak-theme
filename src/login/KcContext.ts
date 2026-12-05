@@ -24,14 +24,18 @@ export type KcContextExtension = {
 };
 
 export type KcContextExtensionPerPage = {
-    'email-verification-with-code-form.ftl'?: {
+    // Email OTP step (keycloak-email-2fa). Attributes set by the authenticator.
+    'email-code-form.ftl'?: {
         maxAttemptsReached?: boolean;
+        codeLength?: number;
+        resendAvailableInSeconds?: number;
+        maskedEmail?: string;
     };
 };
 
 // Used by Keycloakify to generate extra FTL pages during build.
 export const extraPageIds = {
-    'email-verification-with-code-form.ftl': true,
+    'email-code-form.ftl': true,
 } as const;
 
 export type KcContext = ExtendKcContext<KcContextExtension, KcContextExtensionPerPage>;
